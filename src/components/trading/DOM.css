@@ -1,0 +1,269 @@
+/* DOM Component Styles */
+
+.dom-container {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  background: #0a0e17;
+  border: 1px solid #1a1f2e;
+  border-radius: 8px;
+  overflow: hidden;
+  font-family: 'Roboto Mono', monospace;
+}
+
+.dom-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 12px 16px;
+  background: #0d1117;
+  border-bottom: 1px solid #1a1f2e;
+}
+
+.dom-title {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.dom-symbol {
+  font-size: 16px;
+  font-weight: 600;
+  color: #ffffff;
+}
+
+.dom-type {
+  font-size: 12px;
+  color: #8b949e;
+}
+
+.dom-spread {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+}
+
+.spread-label {
+  color: #8b949e;
+}
+
+.spread-value {
+  color: #ffffff;
+  font-weight: 500;
+}
+
+.spread-percent {
+  color: #8b949e;
+}
+
+.dom-columns {
+  padding: 8px 16px;
+  background: #0d1117;
+  border-bottom: 1px solid #1a1f2e;
+}
+
+.dom-column-header {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  font-size: 11px;
+  font-weight: 600;
+  color: #8b949e;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.dom-column-header span:nth-child(2),
+.dom-column-header span:nth-child(3) {
+  text-align: right;
+}
+
+.dom-book {
+  flex: 1;
+  overflow-y: auto;
+  overflow-x: hidden;
+}
+
+.dom-book::-webkit-scrollbar {
+  width: 6px;
+}
+
+.dom-book::-webkit-scrollbar-track {
+  background: #0a0e17;
+}
+
+.dom-book::-webkit-scrollbar-thumb {
+  background: #1a1f2e;
+  border-radius: 3px;
+}
+
+.dom-book::-webkit-scrollbar-thumb:hover {
+  background: #2d3748;
+}
+
+.dom-asks,
+.dom-bids {
+  position: relative;
+}
+
+.dom-level {
+  position: relative;
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  padding: 4px 16px;
+  font-size: 13px;
+  cursor: pointer;
+  transition: background-color 0.15s ease;
+}
+
+.dom-level:hover {
+  background: rgba(255, 255, 255, 0.05);
+}
+
+.dom-level.hovered {
+  background: rgba(255, 255, 255, 0.08);
+}
+
+.dom-bar {
+  position: absolute;
+  top: 0;
+  right: 0;
+  height: 100%;
+  opacity: 0.15;
+  transition: width 0.3s ease;
+  pointer-events: none;
+}
+
+.dom-bar-ask {
+  background: linear-gradient(to left, #ef4444, transparent);
+}
+
+.dom-bar-bid {
+  background: linear-gradient(to left, #10b981, transparent);
+}
+
+.dom-price,
+.dom-size,
+.dom-total {
+  position: relative;
+  z-index: 1;
+}
+
+.dom-price {
+  font-weight: 500;
+}
+
+.dom-price-ask {
+  color: #ef4444;
+}
+
+.dom-price-bid {
+  color: #10b981;
+}
+
+.dom-size,
+.dom-total {
+  text-align: right;
+  color: #c9d1d9;
+}
+
+.dom-last-price {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 16px;
+  background: linear-gradient(90deg, rgba(16, 185, 129, 0.1) 0%, rgba(239, 68, 68, 0.1) 100%);
+  border-top: 1px solid #1a1f2e;
+  border-bottom: 1px solid #1a1f2e;
+  margin: 2px 0;
+}
+
+.last-price-value {
+  font-size: 18px;
+  font-weight: 600;
+  color: #ffffff;
+  letter-spacing: 0.5px;
+}
+
+.last-price-label {
+  font-size: 11px;
+  color: #8b949e;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.dom-footer {
+  padding: 12px 16px;
+  background: #0d1117;
+  border-top: 1px solid #1a1f2e;
+}
+
+.dom-stats {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.stat {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 12px;
+}
+
+.stat-label {
+  color: #8b949e;
+}
+
+.stat-value {
+  font-weight: 600;
+}
+
+.bid-color {
+  color: #10b981;
+}
+
+.ask-color {
+  color: #ef4444;
+}
+
+/* Animations */
+@keyframes flash-bid {
+  0%, 100% { background: transparent; }
+  50% { background: rgba(16, 185, 129, 0.2); }
+}
+
+@keyframes flash-ask {
+  0%, 100% { background: transparent; }
+  50% { background: rgba(239, 68, 68, 0.2); }
+}
+
+.dom-level.flash-bid {
+  animation: flash-bid 0.5s ease;
+}
+
+.dom-level.flash-ask {
+  animation: flash-ask 0.5s ease;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .dom-header {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 8px;
+  }
+
+  .dom-spread {
+    font-size: 11px;
+  }
+
+  .dom-level {
+    font-size: 12px;
+    padding: 3px 12px;
+  }
+
+  .last-price-value {
+    font-size: 16px;
+  }
+}

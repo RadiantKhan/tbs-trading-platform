@@ -1,0 +1,8 @@
+# SPA Redirect
+/*    /index.html   200
+
+# API Proxy
+/api/*  https://api.radiantkhan.uk/:splat  200
+
+# WebSocket Proxy
+/ws/*   wss://ws.radiantkhan.uk/:splat  200
